@@ -9,6 +9,8 @@ import androidx.compose.runtime.Composable
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.rememberNavController
+import com.fixwale.app.navigation.Routes
+import com.fixwale.app.ui.screens.*
 import com.fixwale.app.ui.screens.MapScreen
 
 class MainActivity : ComponentActivity() {
@@ -22,15 +24,16 @@ class MainActivity : ComponentActivity() {
 fun FixWaleApp() {
     val navController = rememberNavController()
     Surface(color = MaterialTheme.colorScheme.background) {
-        NavHost(navController = navController, startDestination = "login") {
-            composable("login") { /* TODO: LoginScreen() */ }
-            composable("home") { /* TODO: HomeScreen() */ }
-            composable("post_request") { /* TODO: PostRequestScreen() */ }
-            composable("bids/{requestId}") { /* TODO: BidsScreen() */ }
-            composable("chat/{threadId}") { /* TODO: ChatScreen() */ }
-            composable("provider/{id}") { /* TODO: ProviderProfileScreen() */ }
-            composable("dashboard") { /* TODO: DashboardScreen() */ }
-            composable("map") { MapScreen() }
+        NavHost(navController = navController, startDestination = Routes.LOGIN) {
+            composable(Routes.LOGIN) { LoginScreen(navController) }
+            composable(Routes.ONBOARD) { OnboardingScreen(navController) }
+            composable(Routes.HOME) { HomeScreen(navController) }
+            composable(Routes.POST_REQUEST) { PostRequestScreen(navController) }
+            composable(Routes.BIDS) { backStack -> BidsScreen(navController, backStack.arguments?.getString("requestId") ?: "") }
+            composable(Routes.CHAT) { backStack -> ChatScreen(navController, backStack.arguments?.getString("threadId") ?: "") }
+            composable(Routes.PROVIDER_PROFILE) { backStack -> ProviderProfileScreen(navController, backStack.arguments?.getString("id") ?: "") }
+            composable(Routes.DASHBOARD) { DashboardScreen(navController) }
+            composable(Routes.MAP) { MapScreen() }
         }
     }
 }

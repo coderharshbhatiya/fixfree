@@ -3,6 +3,13 @@
         android:name=".FixWaleApp"
         android:label="FixWale"
         android:icon="@mipmap/ic_launcher">
+        <service
+            android:name=".fcm.FcmService"
+            android:exported="false">
+            <intent-filter>
+                <action android:name="com.google.firebase.MESSAGING_EVENT" />
+            </intent-filter>
+        </service>
         <activity android:name=".MainActivity">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
