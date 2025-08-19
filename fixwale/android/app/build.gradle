@@ -58,11 +58,13 @@ dependencies {
     implementation 'com.google.firebase:firebase-analytics-ktx'
     implementation 'com.google.firebase:firebase-crashlytics-ktx'
 
-    // Play Services (Google Sign-In, Maps)
+    // Play Services (Google Sign-In)
     implementation 'com.google.android.gms:play-services-auth:21.2.0'
-    implementation 'com.google.android.gms:play-services-maps:19.0.0'
 
     // Accompanist permissions
     implementation 'com.google.accompanist:accompanist-permissions:0.36.0'
+
+    // MapLibre (Open-source map SDK) for MapTiler
+    implementation 'org.maplibre.gl:android-sdk:10.4.3'
 }
 
