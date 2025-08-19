@@ -1,0 +1,33 @@
+rules_version = '2';
+service firebase.storage {
+  match /b/{bucket}/o {
+    function isSignedIn() { return request.auth != null; }
+    function isOwner(uid) { return isSignedIn() && request.auth.uid == uid; }
+    function isAdmin() { return isSignedIn() && exists(/databases/(default)/documents/admins/$(request.auth.uid)); }
+
+    // Profile photos
+    match /profile_photos/{uid}/{fileId} {
+      allow read: if true;
+      allow write: if isOwner(uid) || isAdmin();
+    }
+
+    // Provider KYC docs (Aadhaar, License, GST)
+    match /provider_docs/{uid}/{fileId} {
+      allow read: if isOwner(uid) || isAdmin();
+      allow write: if isOwner(uid) || isAdmin();
+    }
+
+    // Request photos
+    match /request_photos/{requestId}/{fileId} {
+      allow read: if isSignedIn();
+      allow write: if isSignedIn();
+    }
+
+    // Provider portfolio
+    match /portfolio/{providerId}/{fileId} {
+      allow read: if true;
+      allow write: if isOwner(providerId) || isAdmin();
+    }
+  }
+}
+
