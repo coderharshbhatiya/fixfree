@@ -1,0 +1,23 @@
+{
+  "service_categories": [
+    { "id": "plumbing", "name": "Plumbing" },
+    { "id": "electrical", "name": "Electrical" },
+    { "id": "ac_repair", "name": "AC Repair" },
+    { "id": "carpentry", "name": "Carpentry" }
+  ],
+  "users": [
+    { "id": "user_alice", "role": "user", "name": "Alice", "pinCode": "110001" },
+    { "id": "prov_bob", "role": "provider", "name": "Bob", "pinCode": "110001", "fcmToken": "" }
+  ],
+  "providers": [
+    {
+      "id": "prov_bob",
+      "userId": "prov_bob",
+      "trade": "Plumber",
+      "serviceCategoryIds": ["plumbing"],
+      "servicePinCodes": ["110001", "110002"],
+      "verificationStatus": "pending"
+    }
+  ]
+}
+
